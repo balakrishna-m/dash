@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext";
 
 export default function Login() {
     const navigate = useNavigate();
+    const auth = useContext(AuthContext);
+
 
     const [email, setEmail] = React.useState("");
     const [password, setPassword] = React.useState("");
@@ -10,7 +13,8 @@ export default function Login() {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (email === "admin@test.com" && password === "123456") {
-            localStorage.setItem("token", "dummy-token");
+            // localStorage.setItem("token", "dummy-token");
+            auth.login("dummy-token");
             navigate("/dashboard");
         } else {
             alert("Invalid credentials");
