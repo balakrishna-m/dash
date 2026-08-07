@@ -1,11 +1,18 @@
-import {createContext, useState} from "react";
+import { createContext, useContext, useState } from "react";
+import type { ReactNode } from "react";
 
-export const AuthContext = createContext(null);
+type AuthContextValue = {
+    token: string | null;
+    login: (token: string) => void;
+    logout: () => void;
+};
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
     const [token, setToken] = useState(
-    localStorage.getItem("token")
-  );
+        localStorage.getItem("token")
+    );
 
     const login = (token: string) => {
         localStorage.setItem("token", token);
@@ -22,4 +29,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             {children}
         </AuthContext.Provider>
     );
-}   
+}
+
+export function useAuth() {
+    const auth = useContext(AuthContext);
+
+    if (!auth) {
+        throw new Error("useAuth must be used inside AuthProvider");
+    }
+
+    return auth;
+}
